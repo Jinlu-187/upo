@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- upo! 图标前景：向上的箭头 + 时钟刻度，寓意"时间向上" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 圆环表盘 -->
+    <path
+        android:pathData="M54,30 A24,24 0 1,1 53.99,30 Z"
+        android:strokeWidth="6"
+        android:strokeColor="#FFFFFF"
+        android:fillColor="#00000000" />
+    <!-- 向上箭头 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,38 L68,54 L59,54 L59,66 L49,66 L49,54 L40,54 Z" />
+</vector>
