@@ -342,7 +342,7 @@ private fun EmptyCard(range: TimeRange) {
 @Composable
 private fun FooterNote() {
     Text(
-        text = "upo! 1.0 · 数据仅在本机计算与展示，不联网、不上传",
+        text = "upo! 1.1 · 数据仅在本机计算与展示，不联网、不上传",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.fillMaxWidth(),
