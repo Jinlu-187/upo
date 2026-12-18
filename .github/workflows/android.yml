@@ -1,0 +1,51 @@
+name: Android CI (upo!)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace --no-daemon
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: upo-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish Release v1.0 (APK + source zip)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cp app/build/outputs/apk/debug/app-debug.apk upo-1.0-debug.apk
+          git archive --format=zip --prefix=upo/ -o upo-1.0-source.zip HEAD
+          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --title "upo! 1.0" --notes "upo! 1.0 自动构建的 Debug APK（Debug 签名，仅个人测试安装用）。下载 upo-1.0-debug.apk 到手机安装即可。"
+          gh release upload v1.0 upo-1.0-debug.apk upo-1.0-source.zip --clobber
