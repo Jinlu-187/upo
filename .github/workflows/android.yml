@@ -39,13 +39,13 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      - name: Publish Release v1.0 (APK + source zip)
+      - name: Publish Release v1.1 (APK + source zip)
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          cp app/build/outputs/apk/debug/app-debug.apk upo-1.0-debug.apk
-          git archive --format=zip --prefix=upo/ -o upo-1.0-source.zip HEAD
-          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --title "upo! 1.0" --notes "upo! 1.0 自动构建的 Debug APK（Debug 签名，仅个人测试安装用）。下载 upo-1.0-debug.apk 到手机安装即可。"
-          gh release upload v1.0 upo-1.0-debug.apk upo-1.0-source.zip --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk upo-1.1-debug.apk
+          git archive --format=zip --prefix=upo/ -o upo-1.1-source.zip HEAD
+          gh release view v1.1 >/dev/null 2>&1 || gh release create v1.1 --title "upo! 1.1" --notes "upo! 1.1 自动构建的 Debug APK（Debug 签名，仅个人测试安装用）。v1.1 改为事件流统计，应用使用时长更准确。下载 upo-1.1-debug.apk 到手机安装即可。"
+          gh release upload v1.1 upo-1.1-debug.apk upo-1.1-source.zip --clobber
